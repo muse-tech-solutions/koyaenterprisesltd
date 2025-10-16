@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KOYA Enterprises Limited - Engineering Excellence</title>
+    
+<script src="https://cdn.tailwindcss.com"></script>
+    
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden; /* Prevent horizontal scroll from partner slider */
+        }
+
+        /* --- Custom CSS for Transparent Header Effect --- */
+        .header-transparent {
+            background-color: transparent;
+            color: white; /* Initial text color on transparent header */
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        .header-scrolled {
+            background-color: white;
+            color: #1F2937; /* Dark text color when scrolled */
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* Ensure all child links/icons change color when scrolled */
+        .header-scrolled .nav-link,
+        .header-scrolled #menu-btn i {
+            color: #4F46E5 !important; /* Indigo color for scrolled state */
+        }
+        
+        /* --- Hero Slider Specific CSS --- */
+        #hero-slider {
+            background-size: cover;
+            background-position: center;
+            /* Smooth transition for background image change */
+            transition: background-image 1s ease-in-out; 
+            min-height: 100vh;
+        }
+
+        .slide-overlay {
+            background: rgba(0, 0, 0, 0.4); /* Dark overlay for better text readability */
+        }
+
+        .slide-content {
+            opacity: 0;
+            transition: opacity 0.5s ease-in-out;
+        }
+
+        .slide-content.active {
+            opacity: 1;
+        }
+
+        /* --- Project/News Card Specific CSS --- */
+        .card-image-background {
+            height: 400px; /* Fixed height for consistent cards */
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            border-radius: 0.75rem; /* rounded-xl */
+            overflow: hidden;
+            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .card-overlay {
+            /* Gradient for the card: Darkens the bottom for text readability */
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0) 60%);
+            transition: background 0.3s ease;
+        }
+
+        .card-image-background:hover .card-overlay {
+            /* Slightly darker on hover */
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0) 70%);
+        }
+
+        /* --- Partner Logo Slider CSS (retained) --- */
+        .partner-logo-container {
+            transition: filter 0.3s ease;
+            filter: grayscale(100%);
+            cursor: default;
+            user-select: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+        }
+        .partner-logo-container:hover {
+            filter: grayscale(0%);
+        }
+
+        .logo-slide-track {
+            display: flex;
+            width: fit-content;
+            animation: slide-logos 30s linear infinite; /* Adjust time for speed */
+        }
+        
+        .logo-slider-wrapper:hover .logo-slide-track {
+            animation-play-state: paused;
+        }
+
+        @keyframes slide-logos {
+            from { transform: translateX(0); }
+            to { transform: translateX(-50%); }
+        }
+
+        .logo-item {
+            display: inline-block;
+            width: 25vw;
+            max-width: 280px;
+            box-sizing: border-box;
+        }
+
+        @media (min-width: 768px) {
+            .logo-item {
+                width: 12.5vw;
+                max-width: 200px;
+            }
+        }
+    </style>
+</head>
+<body class="text-gray-800">
+
+    
+<header id="main-header" class="fixed top-0 left-0 w-full z-50 header-transparent">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <a href="#" class="flex items-center">
+                <img src="assets/koya-enterprises-ltd-logo-new.png" alt="KOYA Enterprises Logo" class="h-10">
+            </a>
+                
+
+                
+                
+<nav class="hidden md:flex space-x-8">
+                    <a href="#about" class="text-white hover:text-indigo-300 transition duration-300 nav-link">About Us</a>
+                    <a href="#projects" class="text-white hover:text-indigo-300 transition duration-300 nav-link">Projects</a>
+                    <a href="#services" class="text-white hover:text-indigo-300 transition duration-300 nav-link">Services</a>
+                    <a href="#news" class="text-white hover:text-indigo-300 transition duration-300 nav-link">News</a>
+                    <a href="#partners" class="text-white hover:text-indigo-300 transition duration-300 nav-link">Partners</a>
+                    <a href="#contact" class="bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-2 px-4 rounded-full shadow transition duration-300">
+                        Contact Us
+                    </a>
+                </nav>
+
+                
+<button id="menu-btn" class="md:hidden text-white hover:text-indigo-300 focus:outline-none">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+        
+        
+<div id="mobile-menu" class="hidden md:hidden bg-white shadow-lg">
+            <nav class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="#about" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:bg-indigo-50 hover:text-indigo-600">About Us</a>
+                <a href="#projects" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:bg-indigo-50 hover:text-indigo-600">Projects</a>
+                <a href="#services" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:bg-indigo-50 hover:text-indigo-600">Services</a>
+                <a href="#news" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:bg-indigo-50 hover:text-indigo-600">News</a>
+                <a href="#partners" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:bg-indigo-50 hover:text-indigo-600">Partners</a>
+                <a href="#contact" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:bg-indigo-50 hover:text-indigo-600">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    
+<section id="hero-slider" class="min-h-screen relative flex items-center justify-center">
+        
+<div class="absolute inset-0 slide-overlay flex items-center justify-center p-4">
+            <div id="slide-content-container" class="text-center text-white max-w-5xl mx-auto z-10">
+                
+</div>
+        </div>
+
+        
+<div id="slider-dots" class="absolute bottom-8 left-1/2 transform -translate-x-1/2 flex space-x-2 z-20">
+            
+</div>
+
+        
+<button id="prev-slide-btn" class="absolute left-4 top-1/2 transform -translate-y-1/2 text-white text-3xl p-3 rounded-full hover:bg-black hover:bg-opacity-30 z-20 transition duration-300 hidden md:block" aria-label="Previous Slide">
+            <i class="fas fa-chevron-left"></i>
+        </button>
+        <button id="next-slide-btn" class="absolute right-4 top-1/2 transform -translate-y-1/2 text-white text-3xl p-3 rounded-full hover:bg-black hover:bg-opacity-30 z-20 transition duration-300 hidden md:block" aria-label="Next Slide">
+            <i class="fas fa-chevron-right"></i>
+        </button>
+    </section>
+    
+    
+<section id="about" class="py-16 md:py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+<div class="grid md:grid-cols-2 gap-12 items-start mb-16 md:mb-24">
+                
+                
+<div class="pt-4">
+                    <h2 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-gray-900 leading-tight">
+                        Building the future with <span class="text-indigo-600">excellence</span>.
+                    </h2>
+                </div>
+                
+                
+<div>
+                    <p class="text-lg sm:text-xl text-gray-700 leading-relaxed mb-6">
+                        KOYA Enterprises Limited is a general supplies, building and civil works construction company. For over a decade, we have been committed to fostering growth, utilizing innovative methods, and maintaining the highest standards of safety and quality on every project we undertake.
+                    </p>
+                    <p class="text-base text-gray-600 mt-4 border-l-4 border-indigo-600 pl-4 italic">
+                        "Our commitment goes beyond concrete and steel; we build lasting relationships and sustainable communities."
+                    </p>
+                </div>
+            </div>
+
+            
+<div class="grid grid-cols-2 lg:grid-cols-4 gap-8">
+                
+<div class="text-center p-6 bg-gray-50 rounded-lg shadow-lg">
+                    <p class="text-5xl font-extrabold text-indigo-600 mb-2">10+</p>
+                    <p class="text-xl font-medium text-gray-800">Years of Experience</p>
+                </div>
+                
+<div class="text-center p-6 bg-gray-50 rounded-lg shadow-lg">
+                    <p class="text-5xl font-extrabold text-indigo-600 mb-2">250+</p>
+                    <p class="text-xl font-medium text-gray-800">Projects Completed</p>
+                </div>
+                
+<div class="text-center p-6 bg-gray-50 rounded-lg shadow-lg">
+                    <p class="text-5xl font-extrabold text-indigo-600 mb-2">99%</p>
+                    <p class="text-xl font-medium text-gray-800">Client Satisfaction</p>
+                </div>
+                
+<div class="text-center p-6 bg-gray-50 rounded-lg shadow-lg">
+                    <p class="text-5xl font-extrabold text-indigo-600 mb-2">35M+</p>
+                    <p class="text-xl font-medium text-gray-800">Budget Managed (USD)</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
+<section id="projects" class="py-16 md:py-24 bg-gray-100"> 
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            
+<div class="flex flex-col md:flex-row justify-between items-center mb-12 md:mb-16">
+                <div class="md:max-w-xl text-center md:text-left mb-6 md:mb-0">
+                    <h2 class="text-sm font-semibold uppercase tracking-widest text-indigo-600 mb-1">Featured Portfolio</h2>
+                    <h3 class="text-4xl font-extrabold text-gray-900 mb-2">Defining Projects</h3>
+                    <p class="text-xl text-gray-600">
+                        A glimpse into our most complex and defining construction achievements across multiple sectors.
+                    </p>
+                </div>
+                <div>
+                    <a href="#" class="inline-flex items-center justify-center bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-3 px-8 rounded-full shadow-lg transition duration-300 transform hover:scale-105">
+                        View All Projects &rarr;
+                    </a>
+                </div>
+            </div>
+
+            
+<div class="relative">
+                <div id="projects-slider-viewport" class="overflow-hidden">
+                    
+<div id="projects-slider-track" class="flex transition-transform duration-500 ease-in-out -m-4">
+                        
+</div>
+                </div>
+
+                
+<button id="prev-project-btn" class="absolute top-1/2 -left-4 transform -translate-y-1/2 bg-white p-3 rounded-full shadow-xl text-gray-800 hover:bg-indigo-600 hover:text-white transition duration-300 z-10 hidden md:block" aria-label="Previous Project">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <button id="next-project-btn" class="absolute top-1/2 -right-4 transform -translate-y-1/2 bg-white p-3 rounded-full shadow-xl text-gray-800 hover:bg-indigo-600 hover:text-white transition duration-300 z-10 hidden md:block" aria-label="Next Project">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+            
+        </div>
+    </section>
+
+    
+<!-- START: Updated Parallax Section with Placeholder and No Text Content -->
+<section id="parallax-breaker" 
+        class="h-[50vh] flex items-center justify-center bg-fixed bg-cover bg-center relative" 
+        style="background-image: url('assets/pexels-tom-shamberger-5308978-34287627.jpg');" 
+        aria-label="Visual Break for Custom Image">
+        <!-- Overlay to clearly mark it as a customizable placeholder -->
+        <div class="absolute inset-0 bg-black bg-opacity-30 flex items-center justify-center">
+            
+        </div>
+    </section>
+<!-- END: Updated Parallax Section -->
+
+    
+<section id="services" class="py-16 md:py-24 bg-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-4xl font-extrabold text-center text-gray-900 mb-4">Integrated Solutions</h2>
+            <p class="text-xl text-center text-gray-600 mb-12 max-w-4xl mx-auto">
+                We offer a comprehensive suite of construction and engineering services tailored to your specific needs.
+            </p>
+
+            <div class="grid md:grid-cols-4 gap-8">
+                
+<div class="text-center p-6 bg-white rounded-xl shadow-xl hover:shadow-indigo-300 transition duration-300">
+                    <i class="fas fa-building text-4xl text-indigo-600 mb-4"></i>
+                    <h3 class="text-xl font-semibold mb-2">Commercial Builds</h3>
+                    <p class="text-gray-600 text-sm">Design and construction of corporate offices, retail spaces, and mixed-use developments.</p>
+                </div>
+                
+<div class="text-center p-6 bg-white rounded-xl shadow-xl hover:shadow-indigo-300 transition duration-300">
+                    <i class="fas fa-drafting-compass text-4xl text-indigo-600 mb-4"></i>
+                    <h3 class="text-xl font-semibold mb-2">Design & Engineering</h3>
+                    <p class="text-gray-600 text-sm">In-house engineering expertise for complex structural and civil challenges.</p>
+                </div>
+                
+<div class="text-center p-6 bg-white rounded-xl shadow-xl hover:shadow-indigo-300 transition duration-300">
+                    <i class="fas fa-tools text-4xl text-indigo-600 mb-4"></i>
+                    <h3 class="text-xl font-semibold mb-2">Advanced PM</h3>
+                    <p class="text-gray-600 text-sm">Expert oversight using advanced methodologies to ensure optimal resource and schedule management.</p>
+                </div>
+                
+<div class="text-center p-6 bg-white rounded-xl shadow-xl hover:shadow-indigo-300 transition duration-300">
+                    <i class="fas fa-microchip text-4xl text-indigo-600 mb-4"></i>
+                    <h3 class="text-xl font-semibold mb-2">Digital Construction</h3>
+                    <p class="text-gray-600 text-sm">Leveraging BIM and digital twins for better efficiency and less field rework.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
+<section id="news" class="py-16 md:py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="grid md:grid-cols-3 gap-12 items-center">
+                
+                
+<div class="md:col-span-2 relative">
+                    <div id="news-slider-viewport" class="overflow-hidden">
+                        <div id="news-slider-track" class="flex transition-transform duration-500 ease-in-out -m-4">
+                            
+</div>
+                    </div>
+                    
+<button id="prev-news-btn" class="absolute top-1/2 -left-4 transform -translate-y-1/2 bg-white p-3 rounded-full shadow-xl text-gray-800 hover:bg-indigo-600 hover:text-white transition duration-300 z-10 hidden md:block" aria-label="Previous News">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    <button id="next-news-btn" class="absolute top-1/2 -right-4 transform -translate-y-1/2 bg-white p-3 rounded-full shadow-xl text-gray-800 hover:bg-indigo-600 hover:text-white transition duration-300 z-10 hidden md:block" aria-label="Next News">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+
+                
+<div class="md:col-span-1 text-center md:text-left p-6">
+                    <h2 class="text-sm font-semibold uppercase tracking-widest text-indigo-600 mb-2">Insights & Updates</h2>
+                    <h3 class="text-4xl font-extrabold text-gray-900 mb-6 leading-tight">
+                        Check out the latest KOYA News.
+                    </h3>
+                    <a href="#" class="inline-flex items-center justify-center bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-3 px-8 rounded-full shadow-lg transition duration-300 transform hover:scale-105">
+                        View All News &rarr;
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    
+<section id="partners" class="py-16 md:py-24 bg-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-sm font-semibold uppercase tracking-widest text-indigo-600 mb-2">Trusted Collaborators</h2>
+                <p class="text-4xl font-bold text-gray-800">Our Valued Partners</p>
+                <p class="text-lg text-gray-600 mt-4 max-w-2xl mx-auto">
+                    We partner with industry leaders to maintain the highest standards of excellence and reliability.
+                </p>
+            </div>
+            
+            
+<div class="logo-slider-wrapper overflow-hidden relative py-4">
+                <div id="logo-slider-track" class="logo-slide-track">
+                    
+</div>
+            </div>
+
+        </div>
+    </section>
+
+    
+<!-- START: Updated Contact Section as Visual CTA Block -->
+<section id="contact" 
+        class="py-20 md:py-32 flex items-center justify-center bg-fixed bg-cover bg-center relative" 
+        style="background-image: url('assets/koya-slider-civil.jpg');" 
+        aria-label="Call to Action for Project Inquiry">
+        
+        <!-- Dark Overlay for contrast -->
+        <div class="absolute inset-0 bg-gray-900 opacity-70"></div> 
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+            <h2 class="text-sm font-semibold uppercase tracking-widest text-indigo-300 mb-2">Next Steps</h2>
+            <h3 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white mb-6 leading-tight">
+                Ready to Innovate?
+            </h3>
+            <p class="text-xl text-white max-w-3xl mx-auto mb-10">
+                Let's discuss your vision. Whether you need an informal chat or a formal quote, our team is here to help you get started.
+            </p>
+
+            <!-- Buttons -->
+            <div class="flex flex-col sm:flex-row justify-center space-y-4 sm:space-y-0 sm:space-x-6">
+                <a href="#" class="inline-flex items-center justify-center bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-lg py-4 px-10 rounded-full shadow-xl transition duration-300 transform hover:scale-105">
+                    <i class="fas fa-file-alt mr-3"></i> Submit Enquiry
+                </a>
+                <a href="#" class="inline-flex items-center justify-center bg-transparent border-2 border-white hover:border-indigo-400 text-white font-bold text-lg py-4 px-10 rounded-full shadow-xl transition duration-300 transform hover:bg-white hover:text-gray-900">
+                    <i class="fas fa-dollar-sign mr-3"></i> Get a Quote
+                </a>
+            </div>
+        </div>
+    </section>
+<!-- END: Updated Contact Section as Visual CTA Block -->
+
+    
+<!-- START: Modern Footer Section -->
+<footer class="bg-gray-900 pt-16 border-t border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Main Footer Grid (Logo, Links, Contact) -->
+            <div class="grid grid-cols-2 md:grid-cols-5 gap-12 text-white pb-12">
+
+                <!-- Column 1: Logo, About Us, and Social Media -->
+                <div class="col-span-2 md:col-span-2 space-y-4 pr-8">
+                    <!-- Logo Placeholder -->
+                    
+                    <a href="#" class="flex items-center">
+                <img src="assets/koya-enterprises-ltd-logo-new.png" alt="KOYA Enterprises Logo" class="h-10">
+            </a> 
+                    <p class="text-gray-400 text-sm leading-relaxed">
+                        KOYA Enterprises is committed to building a better future through engineering excellence, innovative solutions, and sustainable construction practices worldwide.
+                    </p>
+                    <!-- Social Media Icons -->
+                    <div class="flex space-x-4 pt-4">
+                        <a href="#" class="text-gray-400 hover:text-indigo-400 transition duration-300 text-xl" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-indigo-400 transition duration-300 text-xl" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-indigo-400 transition duration-300 text-xl" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-indigo-400 transition duration-300 text-xl" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+
+                <!-- Column 2: Construction Category Sitemap -->
+                <div class="space-y-3">
+                    <h5 class="text-lg font-semibold mb-3 border-b-2 border-indigo-400 inline-block pb-1">Construction</h5>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#services" class="text-gray-400 hover:text-white transition duration-300">Our Services</a></li>
+                        <li><a href="#projects" class="text-gray-400 hover:text-white transition duration-300">Featured Projects</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition duration-300">Project Management</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition duration-300">Engineering & Design</a></li>
+                    </ul>
+                </div>
+
+                <!-- Column 3: Supplies Category Sitemap -->
+                <div class="space-y-3">
+                    <h5 class="text-lg font-semibold mb-3 border-b-2 border-indigo-400 inline-block pb-1">Supplies</h5>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition duration-300">Materials Procurement</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition duration-300">Equipment Logistics</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition duration-300">Specialty Products</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition duration-300">Safety Gear</a></li>
+                    </ul>
+                </div>
+
+                <!-- Column 4: Contact Information -->
+                <div class="col-span-2 md:col-span-1 space-y-3">
+                    <h5 class="text-lg font-semibold mb-3 border-b-2 border-indigo-400 inline-block pb-1">Get In Touch</h5>
+                    <div class="space-y-4 text-sm text-gray-400">
+                        <p class="flex items-start space-x-2">
+                            <i class="fas fa-map-marker-alt text-indigo-400 mt-1"></i>
+                            <span>123 Global Towers, <br>Suite 400, City, Country, 10010</span>
+                        </p>
+                        <p class="flex items-center space-x-2">
+                            <i class="fas fa-phone-alt text-indigo-400"></i>
+                            <a href="tel:+1234567890" class="hover:text-white">+1 (234) 567-890</a>
+                        </p>
+                        <p class="flex items-center space-x-2">
+                            <i class="fas fa-envelope text-indigo-400"></i>
+                            <a href="mailto:info@koyaenterprises.co.ke" class="hover:text-white">info@koyaenterprises.co.ke</a>
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Copyright Bar -->
+            <div class="border-t border-gray-800 py-6 flex flex-col md:flex-row justify-between items-center text-gray-500 text-xs sm:text-sm">
+                <p class="mb-2 md:mb-0">
+                    &copy; 2025 KOYA Enterprises LTD. All Rights Reserved.
+                </p>
+                <p class="text-xs">
+                    Made By <a href="#" class="hover:text-indigo-400 transition duration-300 font-medium">SergipLtd</a>
+                </p>
+            </div>
+        </div>
+    </footer>
+<!-- END: Modern Footer Section -->
+
+    
+<script>
+        // === Hero Slider Data ===
+        const heroSlides = [
+            {
+                heading: "Engineering Excellence. Building the Future.",
+                subtext: "Leading construction and infrastructure solutions for tomorrow's world.",
+                cta: "Explore Our Work",
+                link: "#projects",
+                image: "assets/koya-slider-civil.jpg",
+            },
+            {
+                heading: "Safety. Quality. Partnership.",
+                subtext: "Our core values drive every project we undertake, ensuring client satisfaction.",
+                cta: "Learn About Our Values",
+                link: "#about",
+                image: "assets/koya-slider-roads.jpg",
+            },
+            {
+                heading: "Integrated Construction Management.",
+                subtext: "From concept to completion, we manage complexities to deliver predictability.",
+                cta: "View All Services",
+                link: "#services",
+                image: "assets/koya-slider-supplies.jpg",
+            },
+        ];
+
+        let currentSlide = 0;
+        let autoSlideInterval;
+        const slideDuration = 6000; // 6 seconds
+
+        function updateSlider(index) {
+            const slider = document.getElementById('hero-slider');
+            const contentContainer = document.getElementById('slide-content-container');
+            const dotsContainer = document.getElementById('slider-dots');
+            const slide = heroSlides[index];
+
+            // 1. Update Background Image
+            slider.style.backgroundImage = `url('${slide.image}')`;
+
+            // 2. Update Content (use opacity transition for smoother change)
+            contentContainer.classList.remove('active');
+            setTimeout(() => {
+                contentContainer.innerHTML = `
+                    <h1 class="text-4xl sm:text-6xl lg:text-7xl font-extrabold mb-4 leading-tight">
+                        ${slide.heading}
+                    </h1>
+                    <p class="text-xl sm:text-2xl font-light mb-8">
+                        ${slide.subtext}
+                    </p>
+                    <a href="${slide.link}" class="inline-block bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-3 px-8 rounded-full shadow-lg transition duration-300 transform hover:scale-105">
+                        ${slide.cta}
+                    </a>
+                `;
+                contentContainer.classList.add('active');
+            }, 50); // Small delay to let old opacity fade
+
+            // 3. Update Dots
+            dotsContainer.innerHTML = '';
+            heroSlides.forEach((_, i) => {
+                const dot = document.createElement('button');
+                dot.classList.add('w-3', 'h-3', 'rounded-full', 'bg-white', 'opacity-50', 'hover:opacity-100', 'transition', 'duration-300');
+                if (i === index) {
+                    dot.classList.add('opacity-100', 'bg-indigo-500', 'ring-2', 'ring-white');
+                }
+                dot.onclick = () => navigateSlides(i - currentSlide);
+                dotsContainer.appendChild(dot);
+            });
+        }
+
+        function navigateSlides(direction) {
+            const newIndex = (currentSlide + direction + heroSlides.length) % heroSlides.length;
+            currentSlide = newIndex;
+            updateSlider(currentSlide);
+            resetAutoSlide();
+        }
+
+        function resetAutoSlide() {
+            clearInterval(autoSlideInterval);
+            autoSlideInterval = setInterval(() => {
+                navigateSlides(1);
+            }, slideDuration);
+        }
+        
+        // === Project Slider Data and Logic ===
+        const projectSlides = [
+            {
+                title: "Laisamis Community Water Pan",
+                category: "Constraction",
+                location: "Laisamis, Marsbit",
+                image: "assets/water-pans.jpg",
+                link: "#"
+            },
+            {
+                title: "Kiturumi Community Borehole",
+                category: "Civil Works",
+                location: "Laisamis, Marsabit",
+                image: "assets/clean-water-flowing-from-pipe-into-basin-creating-ripples-and-splashes-photo.jpg",
+                link: "#"
+            },
+            {
+                title: "Marsabi-Laisamis-Bahasi Road Maintainance",
+                category: "Roads",
+                location: "Marsabit,Kenya",
+                image: "assets/images (2).jpeg",
+                link: "#"
+            },
+            {
+                title: "Water Treatment Plant",
+                category: "Utilities",
+                location: "Accra, Ghana",
+                image: "https://images.unsplash.com/photo-1596200216669-70588663806a?q=80&w=1770&auto=format&fit=crop",
+                link: "#"
+            },
+        ];
+
+        let currentProjectSlide = 0;
+        let projectsPerView = 1; // Default for mobile
+
+        function updateProjectsPerView() {
+            // Set 2 slides per view on md (768px) and up, 1 on mobile
+            projectsPerView = window.innerWidth >= 768 ? 2 : 1; 
+        }
+
+        function initializeProjects() {
+            const track = document.getElementById('projects-slider-track');
+            if (!track) return;
+
+            const createProjectCard = (project) => `
+                
+<div class="project-slide flex-shrink-0 p-4 w-full md:w-1/2">
+                    <a href="${project.link}" class="block group">
+                        <div class="card-image-background" style="background-image: url('${project.image}');">
+                            <div class="card-overlay absolute inset-0 flex flex-col justify-end p-6 text-white transition duration-300">
+                                <p class="text-sm font-semibold uppercase tracking-widest text-indigo-400 mb-1">${project.category}</p>
+                                <h4 class="text-3xl font-extrabold mb-1 group-hover:text-indigo-400 transition duration-300">${project.title}</h4>
+                                <p class="text-base font-medium">${project.location}</p>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            `;
+
+            // Generate slides twice for a continuous feel, although actual movement is based on 4 slides
+            track.innerHTML = projectSlides.map(createProjectCard).join('');
+        }
+
+        function updateProjectSlider() {
+            updateProjectsPerView(); // Recalculate view based on window size
+
+            const track = document.getElementById('projects-slider-track');
+            if (!track) return;
+
+            // Calculate total steps needed. With 4 slides: 
+            // - Mobile (1 per view): 4 steps
+            // - Desktop (2 per view): 2 steps
+            const totalSteps = Math.ceil(projectSlides.length / projectsPerView);
+            
+            // Ensure current slide index is valid for the new total steps
+            currentProjectSlide = Math.min(currentProjectSlide, totalSteps - 1);
+            
+            // Calculate the percentage to translate.
+            // If projectsPerView=2 (desktop), we have 2 steps, so each step is 50% (100 / 2).
+            // If projectsPerView=1 (mobile), we have 4 steps, so each step is 25% (100 / 4).
+            const translatePercentage = currentProjectSlide * 100 / totalSteps;
+
+            track.style.transform = `translateX(-${translatePercentage}%)`;
+            
+            // Manage visibility of navigation buttons
+            const prevBtn = document.getElementById('prev-project-btn');
+            const nextBtn = document.getElementById('next-project-btn');
+            
+            if(window.innerWidth >= 768) { // Only show/hide on desktop
+                prevBtn.style.visibility = currentProjectSlide === 0 ? 'hidden' : 'visible';
+                nextBtn.style.visibility = currentProjectSlide === totalSteps - 1 ? 'hidden' : 'visible';
+            } else { // Always show on mobile (looping is handled in navigateProjects)
+                // For a 4-slide, 1-per-view mobile slider, we enable navigation continuously.
+                prevBtn.style.visibility = 'visible';
+                nextBtn.style.visibility = 'visible';
+            }
+        }
+
+        function navigateProjects(direction) {
+            updateProjectsPerView(); // Ensure the latest view size is used
+
+            const totalSteps = Math.ceil(projectSlides.length / projectsPerView);
+            
+            let newIndex = currentProjectSlide + direction;
+
+            // Simple loop logic (like hero slider)
+            if (newIndex < 0) {
+                newIndex = totalSteps - 1; // Loop back to the last step
+            } else if (newIndex >= totalSteps) {
+                newIndex = 0; // Loop back to the first step
+            }
+
+            currentProjectSlide = newIndex;
+            updateProjectSlider();
+        }
+
+        // === News Slider Data and Logic ===
+        const newsSlides = [
+            {
+                title: "Top Construction Trends Shaping Kenya in 2025",
+                date: "October, 2025",
+                image: "assets/2025-trends-general-construction-scaled.jpg",
+                link: "#"
+            },
+            {
+                title: "Prefabricated & Modular Construction: Saving Time and Cost in Kenyan Projects",
+                date: "September 15, 2025",
+                image: "assets/Pentagon-Mod-Set-262_projectpage.jpg",
+                link: "#"
+            },
+            {
+                title: "New Partnership for Digital Construction",
+                date: "August 01, 2024",
+                image: "assets/rsz_new-construction-1.jpg",
+                link: "#"
+            },
+            {
+                title: "Community Outreach: Building Local Schools",
+                date: "July 10, 2024",
+                image: "https://images.unsplash.com/photo-1616405788574-d4b830e9d6d8?q=80&w=1770&auto=format&fit=crop",
+                link: "#"
+            },
+        ];
+
+        let currentNewsSlide = 0;
+        let newsPerView = 1; // Default for mobile
+
+        function updateNewsPerView() {
+            // Set 2 slides per view on md (768px) and up, 1 on mobile
+            newsPerView = window.innerWidth >= 768 ? 2 : 1; 
+        }
+
+        function initializeNews() {
+            const track = document.getElementById('news-slider-track');
+            if (!track) return;
+
+            const createNewsCard = (newsItem) => `
+                
+<div class="news-slide flex-shrink-0 p-4 w-full md:w-1/2">
+                    <a href="${newsItem.link}" class="block group">
+                        <div class="card-image-background" style="background-image: url('${newsItem.image}');">
+                            <div class="card-overlay absolute inset-0 flex flex-col justify-end p-6 text-white transition duration-300">
+                                <p class="text-sm font-semibold uppercase tracking-widest text-indigo-400 mb-1">${newsItem.date}</p>
+                                <h4 class="text-2xl font-extrabold mb-1 group-hover:text-indigo-400 transition duration-300">${newsItem.title}</h4>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            `;
+
+            track.innerHTML = newsSlides.map(createNewsCard).join('');
+        }
+
+        function updateNewsSlider() {
+            updateNewsPerView(); // Recalculate view based on window size
+
+            const track = document.getElementById('news-slider-track');
+            if (!track) return;
+
+            const totalSteps = Math.ceil(newsSlides.length / newsPerView);
+            
+            currentNewsSlide = Math.min(currentNewsSlide, totalSteps - 1);
+            
+            const translatePercentage = currentNewsSlide * 100 / totalSteps;
+
+            track.style.transform = `translateX(-${translatePercentage}%)`;
+            
+            const prevBtn = document.getElementById('prev-news-btn');
+            const nextBtn = document.getElementById('next-news-btn');
+            
+            if(window.innerWidth >= 768) { // Only show/hide on desktop
+                prevBtn.style.visibility = currentNewsSlide === 0 ? 'hidden' : 'visible';
+                nextBtn.style.visibility = currentNewsSlide === totalSteps - 1 ? 'hidden' : 'visible';
+            } else { // Always show on mobile (looping is handled in navigateNews)
+                prevBtn.style.visibility = 'visible';
+                nextBtn.style.visibility = 'visible';
+            }
+        }
+
+        function navigateNews(direction) {
+            updateNewsPerView();
+
+            const totalSteps = Math.ceil(newsSlides.length / newsPerView);
+            
+            let newIndex = currentNewsSlide + direction;
+
+            if (newIndex < 0) {
+                newIndex = totalSteps - 1;
+            } else if (newIndex >= totalSteps) {
+                newIndex = 0;
+            }
+
+            currentNewsSlide = newIndex;
+            updateNewsSlider();
+        }
+
+
+        // === Header Scroll Logic ===
+        function handleScroll() {
+            const header = document.getElementById('main-header');
+            if (window.scrollY > 100) { // Change header after 100px scroll
+                header.classList.remove('header-transparent');
+                header.classList.add('header-scrolled');
+            } else {
+                header.classList.remove('header-scrolled');
+                header.classList.add('header-transparent');
+            }
+        }
+        
+        // === Partner Logo Slider Data (Retained) ===
+        const partnerLogos = [
+            { name: "Alpha Build", image: "assets/" },
+            { name: "Govt Agency", image: "assets/" },
+            { name: "Mega Bank", image: "assets/" },
+            { name: "Top Supply", image: "assets/" },
+            { name: "Innovate Tech", image: "assets/" },
+            { name: "Water Corp", image: "assets/" },
+            { name: "Logistics Pro", image: "assets/" },
+            { name: "Green Energy", image: "https://placehold.co/150x60/10B981/ffffff?text=Green+Energy" },
+        ];
+
+        function initializePartnerSlider() {
+            const track = document.getElementById('logo-slider-track');
+            if (!track) return;
+
+            const createLogoHtml = (logo) => `
+                <div class="logo-item flex-shrink-0 p-4" title="${logo.name}">
+                    <div class="partner-logo-container bg-white rounded-xl shadow border border-gray-200 p-3">
+                        <img src="${logo.image}" alt="${logo.name} Logo" class="h-10 w-auto object-contain opacity-70">
+                    </div>
+                </div>
+            `;
+
+            // Duplicate logos for infinite scroll effect
+            const allLogos = [...partnerLogos, ...partnerLogos];
+
+            allLogos.forEach(logo => {
+                track.innerHTML += createLogoHtml(logo);
+            });
+        }
+
+
+        // === Initialization on Load ===
+        document.addEventListener('DOMContentLoaded', () => {
+            // Mobile Menu Toggle
+            const menuBtn = document.getElementById('menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+
+            menuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            // Smooth scrolling for navigation links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    document.querySelector(this.getAttribute('href')).scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                    if (!mobileMenu.classList.contains('hidden')) {
+                        mobileMenu.classList.add('hidden');
+                    }
+                });
+            });
+
+            // 1. Initialize Hero Slider
+            updateSlider(currentSlide);
+            resetAutoSlide();
+            document.getElementById('prev-slide-btn').addEventListener('click', () => navigateSlides(-1));
+            document.getElementById('next-slide-btn').addEventListener('click', () => navigateSlides(1));
+            
+            // 2. Initialize Header Scroll Effect
+            window.addEventListener('scroll', handleScroll);
+            handleScroll(); // Call once on load to set initial state if page is loaded scrolled down
+            
+            // 3. Initialize the Partner Slider
+            initializePartnerSlider();
+
+            // 4. Initialize Project Slider
+            initializeProjects();
+            updateProjectSlider(); // Initial display
+            document.getElementById('prev-project-btn').addEventListener('click', () => navigateProjects(-1));
+            document.getElementById('next-project-btn').addEventListener('click', () => navigateProjects(1));
+            
+            // 5. Initialize News Slider
+            initializeNews();
+            updateNewsSlider(); // Initial display
+            document.getElementById('prev-news-btn').addEventListener('click', () => navigateNews(-1));
+            document.getElementById('next-news-btn').addEventListener('click', () => navigateNews(1));
+
+            // Handle resize for responsiveness for both sliders
+            window.addEventListener('resize', () => {
+                updateProjectSlider();
+                updateNewsSlider();
+            });
+        });
+    </script>
+
+</body>
+</html>
